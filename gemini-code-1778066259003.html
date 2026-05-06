@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>我的第一个 2D 动画</title>
+</head>
+<body>
+    <!-- 定义画板 -->
+    <canvas id="myCanvas" width="400" height="300" style="border:2px solid #333;"></canvas>
+
+    <script>
+        var canvas = document.getElementById("myCanvas");
+        var ctx = canvas.getContext("2d");
+
+        // 1. 定义小球的初始状态（变量）
+        var x = 50;      // 小球一开始的左右位置
+        var y = 150;     // 小球一开始的上下位置
+        var speedX = 3;  // 小球每次水平移动的距离（速度）
+        var speedY = 2;  // 小球每次垂直移动的距离（速度）
+        var radius = 20; // 小球的大小（半径）
+
+        // 2. 核心：动画循环函数
+        function draw() {
+            // 第一步：擦除整个画板 (如果不擦除，就会画出一条长长的拖尾)
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 第二步：画出小球
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = "blue"; // 你可以把这里的 blue 改成 red 或者 green 试试
+            ctx.fill();
+            ctx.closePath();
+
+            // 第三步：更新坐标（让小球移动）
+            x = x + speedX; 
+            y = y + speedY;
+
+            // 第四步：碰到边缘反弹逻辑
+            // 如果小球碰到了右边或左边的墙壁，就把水平速度反转（比如 3 变成 -3）
+            if (x + radius > canvas.width || x - radius < 0) {
+                speedX = -speedX; 
+            }
+            // 如果小球碰到了下面或上面的墙壁，就把垂直速度反转
+            if (y + radius > canvas.height || y - radius < 0) {
+                speedY = -speedY;
+            }
+
+            // 让浏览器准备画下一帧（这行代码会让 draw 函数无限循环下去）
+            requestAnimationFrame(draw);
+        }
+
+        // 3. 启动动画！
+        draw();
+    </script>
+</body>
+</html>
